@@ -1,0 +1,24 @@
+1. Navigate to the SauceDemo login page: https://www.saucedemo.com
+2. Enter Username = standard_user and Password = secret_sauce, click "Login".
+3. Wait for the Products/Inventory page to load (URL matches /inventory.html).
+4. Assert the heading "Products" is visible on the page.
+5. Query the MySQL database (connection details configured in .vscode/mcp.json) to get
+   the most recently active CustomerID using these WHERE conditions on the Orders table:
+     - OrderStatus = 'Active'
+     - JOIN Customers table to get ContactName, City, PostalCode
+   ORDER BY OrderDate DESC LIMIT 1 (to get the latest/most recent record).
+6. Add the first product visible in the inventory list to the shopping cart.
+7. Verify the cart badge icon shows count = 1.
+8. Click the cart icon to navigate to the Cart page (URL matches /cart.html).
+9. Assert the cart contains exactly 1 item.
+10. Click "Checkout" and fill in customer details using data from the DB query in step 5:
+      - First Name: ContactName from DB
+      - Last Name: City from DB
+      - Postal Code: PostalCode from DB
+11. Click "Continue" to proceed to the order summary.
+12. Assert the order summary section is visible (contains item name and price).
+13. Click "Finish" to complete the order.
+14. Assert all of the following on the order confirmation page:
+      a. URL matches /checkout-complete.html
+      b. Heading reads "Thank you for your order!"
+      c. Completion pane is visible on screen

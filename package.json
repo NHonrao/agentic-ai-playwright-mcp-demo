@@ -1,0 +1,35 @@
+{
+  "name": "agentic-ai-playwright-mcp-demo",
+  "version": "1.0.0",
+  "description": "POC: Agentic AI with Playwright MCP, Azure DevOps MCP, MySQL MCP and Excel MCP for fully automated test case generation and execution",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:chromium": "npx playwright test --project=chromium",
+    "test:headed": "npx playwright test --headed",
+    "test:login": "npx playwright test tests/TC_P001_login_happy_path.spec.ts --project=chromium",
+    "test:orders": "npx playwright test tests/SearchActiveOrders.spec.ts --project=chromium",
+    "report": "npx playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "mcp",
+    "agentic-ai",
+    "test-automation",
+    "azure-devops",
+    "mysql",
+    "excel",
+    "copilot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0",
+    "dotenv": "^16.4.7"
+  }
+}

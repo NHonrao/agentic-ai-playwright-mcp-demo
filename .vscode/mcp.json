@@ -1,0 +1,38 @@
+{
+  "servers": {
+    "playwright": {
+      "command": "cmd",
+      "args": ["/c", "npx", "@playwright/mcp@latest"],
+      "type": "stdio"
+    },
+    "azure-devops": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp@latest",
+        "${YOUR_AZURE_DEVOPS_ORG}",
+        "--authentication",
+        "azcli",
+        "--tenant",
+        "${YOUR_AZURE_TENANT_ID}"
+      ]
+    },
+    "mysql": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PATH_TO_MYSQL_MCP_SERVER}/dist/index.js"],
+      "env": {
+        "DB_HOST": "${YOUR_MYSQL_HOST}",
+        "DB_USER": "${YOUR_MYSQL_USER}",
+        "DB_PASSWORD": "${YOUR_MYSQL_PASSWORD}",
+        "DB_DATABASE": "${YOUR_MYSQL_DATABASE}",
+        "DB_PORT": "3306"
+      }
+    },
+    "excel-mcp": {
+      "type": "stdio",
+      "command": "${PATH_TO_EXCEL_MCP_EXE}"
+    }
+  }
+}
